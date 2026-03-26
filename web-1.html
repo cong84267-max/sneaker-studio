@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneaker Studio</title>
+    <style>
+        /* === CÀI ĐẶT CHUNG === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            color: #000;
+            padding: 20px 40px;
+        }
+        a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* === 1. PHẦN HEADER === */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0 30px 0;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+        .nav-menu a:hover {
+            color: #555;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 5px 15px;
+            height: 35px;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 12px;
+            margin-left: 5px;
+            width: 120px;
+        }
+
+        /* === 2. PHẦN BANNER === */
+        .banner {
+            width: 100%;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .banner img {
+            width: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+
+        /* === 3. PHẦN SẢN PHẨM & SLIDER === */
+        .products-section {
+            width: 100%;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .arrow-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 10px;
+            transition: 0.3s;
+        }
+        .arrow-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .product-list {
+            display: flex;
+            gap: 20px;
+            overflow-x: hidden; 
+            scroll-behavior: smooth; 
+            width: 100%;
+            padding-bottom: 10px;
+        }
+
+        .product-card {
+            min-width: calc(25% - 15px); 
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #f6f6f6;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-image-box {
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        .product-image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .product-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+        }
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+        .price {
+            font-size: 16px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">SNEAKER<br>STUDIO</div>
+        <nav class="nav-menu">
+            <a href="#">Trang Chủ</a>
+            <a href="#">Sản Phẩm</a>
+            <a href="#">Giày Nam</a>
+            <a href="#">Giày Nữ</a>
+            <a href="#">Trẻ Em</a>
+            <a href="#">Liên Hệ</a>
+        </nav>
+        <div class="header-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm sản phẩm..">
+            </div>
+        </div>
+    </header>
+
+    <section class="banner">
+        <img src="image 1.png" alt="Step Into Your Style">
+    </section>
+
+    <section class="products-section">
+        <h2 class="section-title">SẢN PHẨM MỚI</h2>
+        
+        <div class="slider-wrapper">
+            <button class="arrow-btn" id="btn-left">⬅</button>
+            
+            <div class="product-list" id="slider">
+                
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 11.png" alt="Giày Trẻ Em"></div>
+                    <div class="product-info">
+                        <h3>Giày Thể Thao Zuciani Trẻ Em Quai Phối</h3>
+                        <div class="product-bottom"><span class="price">590.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 10.png" alt="Air Force 1 Shadow"></div>
+                    <div class="product-info">
+                        <h3>Air Force 1 Shadow Pale Ivory</h3>
+                        <div class="product-bottom"><span class="price">1.498.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 9.png" alt="Air Force 1 G-Dragon"></div>
+                    <div class="product-info">
+                        <h3>Air Force 1 Low G-Dragon Peaceminusone</h3>
+                        <div class="product-bottom"><span class="price">1.495.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 15.png" alt="Giày Nữ Zuciani"></div>
+                    <div class="product-info">
+                        <h3>Giày Thể Thao Nữ Zuciani Quai Dán</h3>
+                        <div class="product-bottom"><span class="price">2.550.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 16.png" alt="Adidas Alphabounce Black"></div>
+                    <div class="product-info">
+                        <h3>Adidas Alphabounce Beyond Black</h3>
+                        <div class="product-bottom"><span class="price">1.295.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 18.png" alt="Adidas Alphabounce White"></div>
+                    <div class="product-info">
+                        <h3>Adidas Alphabounce Cloud White</h3>
+                        <div class="product-bottom"><span class="price">1.395.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 20.png" alt="Giày Cao Gót"></div>
+                    <div class="product-info">
+                        <h3>Giày Cao Gót Đông Hải Phối Màu</h3>
+                        <div class="product-bottom"><span class="price">720.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 21.png" alt="Giày Zuciani Xanh"></div>
+                    <div class="product-info">
+                        <h3>Giày Thể Thao Zuciani Trẻ Em Vải Dệt</h3>
+                        <div class="product-bottom"><span class="price">590.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-box"><img src="Rectangle 22.png" alt="Vans Old Skool"></div>
+                    <div class="product-info">
+                        <h3>VANS VAULT OG OLD SKOOL LX BLACK</h3>
+                        <div class="product-bottom"><span class="price">1.295.000đ</span><span>♡</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="arrow-btn" id="btn-right">➡</button>
+        </div>
+    </section>
+
+    <script>
+        const slider = document.getElementById('slider');
+        const btnLeft = document.getElementById('btn-left');
+        const btnRight = document.getElementById('btn-right');
+
+        btnRight.addEventListener('click', () => {
+            slider.scrollLeft += 320; 
+        });
+
+        btnLeft.addEventListener('click', () => {
+            slider.scrollLeft -= 320; 
+        });
+    </script>
+
+</body>
+</html>
